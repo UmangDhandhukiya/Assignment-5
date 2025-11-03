@@ -5,6 +5,11 @@ import { useDispatch } from "react-redux";
 import { updateUser, deleteUser } from "../appStore/userSlice";
 import { Earth, Heart, Mail, PencilLine, Phone, Trash2 } from "lucide-react";
 
+/**
+ * Renders a Card component displaying user profile information and controls for editing and deleting the user.
+ * Parameters: { user } (An object containing user data including id, name, email, phone, website, and username).
+ * The component manages the state for the edit form visibility and the form data, dispatching actions to the Redux store to update or delete the user.
+ */
 const Card = ({ user }) => {
   const { id, name, email, phone, website, username } = user;
   const dispatch = useDispatch();

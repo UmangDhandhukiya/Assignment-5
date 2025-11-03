@@ -1,5 +1,10 @@
 import { createSlice } from "@reduxjs/toolkit";
 
+/**
+ * Creates a Redux Toolkit slice to manage the state of the user list.
+ * Parameters: None.
+ * This slice defines the initial state (an empty array) and three reducer functions for managing the user list: setting the initial list, updating a user by ID, and deleting a user by ID.
+ */
 const userSlice = createSlice({
   name: "user",
   initialState: [],

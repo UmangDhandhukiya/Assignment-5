@@ -8,8 +8,12 @@ import { useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 
+/**
+ * Renders the main Home component, fetching and displaying a list of user cards.
+ * Parameters: None.
+ * This component demonstrates fetching data using React Query and synchronizing that server state with a Redux store.
+ */
 export default function Home() {
-
   //----------------old method-------------------------
 
   // const [userDetails, setUserDetails] = useState([]);
@@ -23,11 +27,11 @@ export default function Home() {
   //   dispatch(setUsers(data));
   // }
 
-  // useEffect(() => {  
+  // useEffect(() => {
   //   apiCall();
   // }, []);
 
-   const apiCall = async () => {
+  const apiCall = async () => {
     const res = await fetch("https://jsonplaceholder.typicode.com/users");
     if (!res.ok) throw new Error("Network response was not ok");
     return res.json();
@@ -39,14 +43,14 @@ export default function Home() {
     queryFn: apiCall,
   });
 
-    useEffect(() => {
+  useEffect(() => {
     if (data) {
       dispatch(setUsers(data));
     }
-  }, [data, dispatch])
+  }, [data, dispatch]);
 
-  if(userDetails.length === 0){
-    return <Loading/>
+  if (userDetails.length === 0) {
+    return <Loading />;
   }
 
   return (
